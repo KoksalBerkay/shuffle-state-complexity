@@ -1,0 +1,135 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,booktabs,microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={A linear deficit in the state complexity of shuffle},pdfauthor={K\"oksal Berkay Denkta\c{s}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\scop}{sc}
+
+\newcommand{\Img}{\operatorname{im}}
+\title[A linear deficit in the state complexity of shuffle]{A linear deficit in the state complexity of shuffle}
+\author{K\"oksal Berkay Denkta\c{s}}
+\thanks{ORCID: \href{https://orcid.org/0009-0008-9261-1007}{0009-0008-9261-1007}.}
+\subjclass[2020]{68Q45, 68Q70; Secondary 05A16}
+\keywords{State complexity, shuffle, finite automata, reachability, random matrices}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+I show that the worst-case state complexity of shuffling two regular languages with \(N\)-state complete deterministic automata is \(2^{N^2-\Theta(N)}\). This disproves the general tightness of the upper bound of Brzozowski, Jir\'askov\'a, Liu, Rajasekaran and Szyku{\l}a. The upper bound follows from a one-step obstruction: all but an exponentially small fraction of Boolean matrices have no nonidentity incoming transition in the universal shuffle automaton. A three-letter construction with two strongly connected minimal operands gives the matching order of the deficit. The exact maximum number of states remains open.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+The shuffle of two words consists of all interleavings that preserve the internal order of both words. For two complete deterministic finite automata, the natural nondeterministic shuffle automaton advances exactly one of its two coordinates for each input letter. Determinization turns a state into a subset of a rectangular grid. The question is how much of that power set can be reached and distinguished.
+
+Brzozowski posed the complete, common-alphabet problem at DCFS 2015 \cite{Shallit}. A December 2015 preprint, later published at DCFS 2016, counted subsets meeting the initial row and column and left the general tightness of that upper bound open \cite{BJLRSS}. The proposed count is
+\[
+  2^{mn-1}+2^{(m-1)(n-1)}(2^{m-1}-1)(2^{n-1}-1).
+\]
+Its first term counts subsets containing the initial cell, and already gives \(2^{N^2-1}\) on equal inputs of size \(N\). Caron, Luque and Patrou restated the reachability conjecture and reduced it to a conjecture on a class of dense matrices \cite{CLP}. Earlier, C\^ampeanu, Salomaa and Yu achieved the bound \(2^{mn}-1\) for incomplete operands \cite{CSY}. Adding sink states gives the lower bound \(2^{(m-1)(n-1)}-1\) for complete operands \cite{BJLRSS}. Caron, Luque and Patrou obtained a larger unrestricted-alphabet lower bound exceeding \(2^{(m-1)(n-1)}\) \cite[Eq.~(51)]{CLP}. The new lower-bound construction uses just three letters and has two strongly connected operands.
+
+Let \(s(m,n)\) denote the maximum minimal complete DFA size for the shuffle of two languages with complete minimal sizes \(m\) and \(n\), on a common alphabet. Write \(s_3\) for the corresponding maximum on a three-letter alphabet.
+
+\begin{theorem}\label{thm:main}
+For every \(N\ge 16384\),
+\[
+  2^{(N-2)^2}\ \le\ s_3(N,N)\ \le\ s(N,N)
+  \ \le\ 2^{N^2-N/1024}.
+\]
+The two operands witnessing the lower bound are strongly connected. More generally, for \(m,n\ge3\), \(s_3(m,n)\ge 2^{(m-2)(n-2)}\).
+\end{theorem}
+The deficit \(N^2-\log_2 s(N,N)\) is therefore linear in \(N\); the leading coefficient and exact maximum remain open. The proof also disproves Conjectures 1 and 2 of \cite{CLP}. For the upper bound fix a last letter. If its maps omit many states, entire rows or columns must be sparse. Otherwise many cells can independently obstruct a predecessor.
+
+\section{The universal transition and its missing edges}
+For one letter, let \(f\) and \(g\) be the transformations of rows and columns. For a subset \(S\) of the grid, write
+\[
+  U_{f,g}(S)=\{(f(i),j):(i,j)\in S\}\cup\{(i,g(j)):(i,j)\in S\}.
+\]
+The universal shuffle automaton allows every pair of transformations as a letter, as in the two-operand monster construction \cite{CHLP}. Every word of any input pair induces a word over this universal alphabet. Its reachable subsets thus bound the state complexity for arbitrary alphabets and final sets. Both operands start at \(0\); a subset is valid if it intersects row \(0\) and column \(0\).
+
+\begin{lemma}[Largest possible source]\label{lem:source}
+Fix a target \(T\) and \(f,g\). The maximal source whose image is contained in \(T\) is
+\[
+  S_T=\{(i,j):(f(i),j)\in T,\ (i,g(j))\in T\}.
+\]
+The pair gives a transition into \(T\) exactly when \(U_{f,g}(S_T)=T\). A cell \((i,j)\in T\) is uncovered precisely when both
+\[
+ \begin{split}
+ & (k,g(j))\notin T\quad\text{for all }k\text{ with }f(k)=i,\\
+ & (f(i),\ell)\notin T\quad\text{for all }\ell\text{ with }g(\ell)=j
+ \end{split}
+\]
+hold.
+\end{lemma}
+\begin{proof}
+Both successors of any chosen source cell must be in \(T\), so any feasible source is contained in \(S_T\). Taking the image of the largest source gives the equivalence. If \(f(k)=i\), then \((k,j)\) is a possible source of the row successor \((i,j)\) precisely when its other successor \((k,g(j))\) is in \(T\). The column case is symmetric.
+\end{proof}
+
+\section{An exponential scarcity of incoming transitions}
+Let \(m=n=N\). Sample \(T\) by choosing its entries independently with probability \(1/2\). Call \(T\) regular if all row and column sizes are at most \(3N/4\). For a row or column size \(W\), independence gives \(\mathbb E 3^W=((1+3)/2)^N=2^N\). Markov's inequality bounds the upper tail by \(2^N/3^{3N/4}<2^{-N/8}\). Summing over all \(2N\) choices gives
+\begin{equation}\label{eq:regular}
+  \Pr(T\text{ is not regular})\le 2N\,2^{-N/8}.
+\end{equation}
+
+Fix \((f,g)\ne(\mathrm{id},\mathrm{id})\). Let \(u,v\) be the number of moved rows and columns, \(s=u+v>0\), and let \(q_f=N-|\Img f|\), \(q_g=N-|\Img g|\) be the numbers of omitted indices. I bound the probability that \(T\) is regular and has a predecessor under this pair.
+
+\paragraph{Many omitted indices.} Suppose \(q_f+q_g\ge s/16\). One map omits at least \(s/32\) indices. If it is \(f\), expose the rows in \(\Img f\). If any of these rows violates regularity, the event in question fails. Otherwise, if \(i\notin\Img f\), a present cell \((i,j)\) can only come from some \((i,\ell)\) with \(g(\ell)=j\). Its other successor \((f(i),\ell)\) must also be present. Thus the support of row \(i\) is contained in the \(g\)-image of the support of row \(f(i)\). Since \(f(i)\in\Img f\), that image is already fixed and contains at most \(3N/4\) indices. Hence at least \(N/4\) entries in each omitted row must be zero, independently conditional on the exposed rows. The probability is at most \(2^{-Nq_f/4}\le 2^{-Ns/128}\). If \(g\) is the map omitting many indices, transpose the argument.
+
+\paragraph{Few omitted indices.} Now suppose \(q_f+q_g<s/16\). Call row \(i\) clean if both \(i\) and \(f(i)\) have at most one preimage under \(f\). The excess \(\sum_{a\in\Img f}(|f^{-1}(a)|-1)\) equals \(q_f\). Thus at most \(q_f\) indices have two or more preimages, and at most \(2q_f\) indices map to such indices. At most \(3q_f\) rows fail to be clean. The analogous count for columns is \(3q_g\). The number of cells not fixed in both coordinates is \(Ns-uv\ge Ns/2\), because \(uv\le Ns/2\). Removing the nonclean rows and columns discards at most \(3N(q_f+q_g)<3Ns/16\) cells. At least \(Ns/4\) of the moved cells remain.
+
+For each remaining \((i,j)\), consider the event that it is present but all its possible partners \((k,g(j))\) with \(f(k)=i\) and \((f(i),\ell)\) with \(g(\ell)=j\) are absent. There are at most two partners, since \(i\) and \(j\) each have at most one preimage. No partner coincides with \((i,j)\): such a coincidence would require both coordinates to be fixed. Each event therefore has probability at least \(1/8\) and prevents \(T\) from having a predecessor. A cell participates in at most three events. Its positive role can occur once. As a row partner \((k,g(j))\), it fixes \(i=f(k)\), and a clean \(j\) implies \(g(j)\) has at most one preimage; thus it can appear in at most one row-partner role. The column-partner role is symmetric. Each event involves at most three cells. Greedily picking an event and discarding all those with overlapping cells removes at most seven events per pick. I obtain at least \(Ns/28\) independent events. The probability that none occurs is at most \((7/8)^{Ns/28}\le 2^{-Ns/256}\), using \((7/8)^6<1/2\).
+
+In either case the claimed joint probability is at most \(2^{-Ns/256}\). There are at most \((s+1)N^{2s}\) pairs moving \(s\) indices: choose which \(u\) rows and \(s-u\) columns move, and choose their images, each in at most \(N\) ways. Since \(s+1\le 2^s\) and \(1+2\log_2N\le N/512\) for \(N\ge16384\), the union bound gives
+\[
+  \sum_{s=1}^{2N}(s+1)N^{2s}\,2^{-Ns/256}
+  \le \sum_{s\ge1}2^{-Ns/512}<2\,2^{-N/512}.
+\]
+The only reachable state that need not have an incoming nonidentity transition is the initial singleton: from any witnessing word for another state, discard trailing letters inducing the identity pair. Including that singleton and \eqref{eq:regular}, the reachable fraction is at most
+\[
+  2\,2^{-N/512}+2N\,2^{-N/8}+2^{-N^2}\le 2^{-N/1024}
+       \qquad(N\ge16384).
+\]
+For the last inequality, dividing by the right side bounds the first term by \(2\cdot2^{-16}\), the second by \(2N\,2^{-N/16}\), and the third by \(2^{-N}\). The second bound decreases for \(N\ge16384\), so the sum of these three bounds is less than one. Multiplying by the size of the power set proves the upper bound in Theorem~\ref{thm:main}.
+
+The density condition of \cite{CLP} says that distinct row supports are incomparable by inclusion, and likewise for column supports. For an ordered pair of distinct rows the probability of inclusion is \((3/4)^N\), and likewise for columns. Thus the probability that a random target fails density or validity is at most \(2N(N-1)(3/4)^N+2^{1-N}\). Almost every target is dense and valid, while the reachable fraction tends to zero exponentially. In particular, even among dense valid targets, almost all are unreachable.
+
+\section{Three letters suffice for the lower bound}
+Index the rows by \(0,\ldots,m-1\) and columns by \(0,\ldots,n-1\), with \(m,n\ge3\). Let \(\rho=(1\,2\,\cdots\,m-1)\) cycle the nonzero rows and fix zero, and let \(\sigma=(1\,2\,\cdots\,n-1)\) do the same for columns. Define three letters \(P,Q,Y\) by their two transformations:
+\[
+\begin{array}{c|l|l}
+ & f & g\\ \hline
+P & \rho & 0\mapsto2,\ j>0\mapsto0\\
+Q & i\mapsto0 & \sigma\\
+Y & 0\mapsto2,\ 1\mapsto0,\ i\ge2\mapsto i
+    &1\mapsto0,\ j\ne1\mapsto j .
+\end{array}
+\]
+The sole final states are row \(0\) and column \(1\), respectively. Starting at \(\{(0,0)\}\), the construction fills the grid and then deletes independently chosen interior cells while preserving two full rows and two full columns.
+
+\paragraph{Filling the grid.} From \(\{(0,0)\}\), \(P\) gives row zero in columns \(0\) and \(2\). Applying \(Q^{n-2}\) fills row zero: \(Q\) retains its old cells through the row map and moves its nonzero columns by one place through the column map. Next \(YQ\) leaves rows zero and two full, since \(Y\) copies the full row to row two and \(Q\) copies it back to row zero. Applying \(P^{m-1}\) leaves row zero full and fills columns zero and two: every full row contributes at both columns before the row cycle advances it, so each nonzero row is visited. From this point, \(Q\) acts just as the column permutation, since its additional row-zero image is already present. To fill any nonzero column, use \(Q\)-powers to move it to column two, apply \(P\), then undo the rotation with \(Q\)-powers. The full column zero makes the new column two full, and the bijective row map preserves every full column. The full row zero and full column zero persist throughout. This gives the full grid.
+
+\paragraph{Deleting prescribed cells.} Keep rows zero and \(m-1\) full, and keep columns zero and two full. The free cells are those in rows \(1,\ldots,m-2\) and nonzero columns other than two. To delete any chosen subset of free cells, process the chosen cells in order of increasing row index. When the current cell is \((i,j)\), use \(P\)-powers to move row \(i\) to row one. With both columns zero and two full, \(P\) acts as a pure row permutation: all column-map successors already lie in those full columns, which the row permutation preserves. The next row \(i+1\), still full, moves to row two. Use \(Q\)-powers to bring column \(j\) to column one; the full row two remains full. Before applying \(Y\), rows zero and two and column zero are full, and \((1,1)\) is present. Row one has no row preimage; the column map removes its entry in column one and sends it to the already full column zero. Row zero loses column one under the column map but receives it from row one. Row two is full and has the additional image of row zero. Every other row retains its old cells by the row map, with column-map additions confined to column zero. Hence exactly \((1,1)\) disappears. Undo the column permutation first, restoring full columns zero and two, and then undo the row permutation. The result is the intended deletion and no other change. This reaches \(2^{(m-2)(n-2)}\) distinct targets.
+
+\paragraph{Distinguishing the targets.} Given two targets differing at \((i,j)\), use the pure row and column rotations to take that position to \((1,1)\). Apply \(Y\). The final cell \((0,1)\) has exactly one predecessor, \((1,1)\): the row preimage of zero is just one, and the column map has no preimage of one. Exactly one of the two targets accepts the resulting word.
+
+\paragraph{The operands.} For rows, \(P\) cycles the nonzero states and \(Y\) sends one of them to zero and sends zero back into the cycle. This gives strong connectivity. A \(P\)-power followed by \(Y\) sends just one of any two distinct nonzero rows to zero, so the states are distinguishable; zero is distinguished by the empty word. For columns, \(Q\) cycles the nonzero states; \(Y\) sends one to zero and \(P\) sends zero to two. Strong connectivity follows. A \(Q\)-power sends any chosen nonzero state to the sole final state one and no other state there, so all column states are distinguishable as well. This completes the proof of Theorem~\ref{thm:main}.
+
+
+\newpage
+\section*{Reproducibility and scope}
+Lean 4.36.0 checks the one-letter predecessor criterion, the local rotation and deletion rules, and 16 reachable and pairwise distinguishable \(4\times4\) targets. The general probabilistic counting and ternary construction arguments are proved in the manuscript. A separate exact Python replay checks 1,600 deletion targets, 784 distinguishing words, strong connectivity and minimality for 200 operands, and 1,408 finite last-letter cases.
+
+\section*{Use of AI tools}
+I used GPT 6.3 Astra (OpenAI) for literature search, proof exploration and checking, drafting and editing, and preparation of the finite verification code. I used OpenAI Codex for further literature checks, manuscript revisions, and updating the Lean companion.
+
+\begin{thebibliography}{9}
+\bibitem{Shallit} J. Shallit (compiler), \textit{Open problems proposed at DCFS 2015}, University of Waterloo, July 6, 2015, Problem~1. \href{https://cs.uwaterloo.ca/~shallit/DC2015/open.pdf}{Open-problem notes}.
+\bibitem{BJLRSS} J. Brzozowski, G. Jir\'askov\'a, B. Liu, A. Rajasekaran, and M. Szyku\l a, \textit{On the state complexity of the shuffle of regular languages}, DCFS 2016, Lecture Notes in Computer Science \textbf{9777}, Springer, 2016, pp.~73--86. \href{https://doi.org/10.1007/978-3-319-41114-9_6}{doi:10.1007/978-3-319-41114-9\_6}; \href{https://arxiv.org/abs/1512.01187v1}{arXiv:1512.01187v1}, December 3, 2015.
+\bibitem{CSY} C. C\^ampeanu, K. Salomaa, and S. Yu, \textit{Tight lower bound for the state complexity of shuffle of regular languages}, J. Autom. Lang. Comb. \textbf{7} (2002), no.~3, 303--310. \href{https://jalc.de/issues/2002/issue_7_3/abs-303.pdf}{Publisher's abstract}.
+\bibitem{CLP} P. Caron, J.-G. Luque, and B. Patrou, \textit{A combinatorial approach for the state complexity of the shuffle product}, J. Autom. Lang. Comb. \textbf{25} (2020), no.~4, 291--320. \href{https://doi.org/10.25596/jalc-2020-291}{doi:10.25596/jalc-2020-291}; \href{https://arxiv.org/abs/1905.08120}{arXiv:1905.08120}.
+\bibitem{CHLP} P. Caron, E. Hamel-De Le Court, J.-G. Luque, and B. Patrou, \textit{New tools for state complexity}, Discrete Math. Theor. Comput. Sci. \textbf{22} (2020), no.~1, article 9. \href{https://doi.org/10.23638/DMTCS-22-1-9}{doi:10.23638/DMTCS-22-1-9}.
+\end{thebibliography}
+\end{document}

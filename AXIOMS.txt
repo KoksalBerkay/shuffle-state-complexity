@@ -1,0 +1,19 @@
+'ShuffleCore.step_subset_iff' does not depend on any axioms
+'ShuffleCore.one_step_iff_largest_source' depends on axioms: [propext, Quot.sound]
+'ShuffleCore.one_step_iff_every_cell_covered' depends on axioms: [propext, Quot.sound]
+'ShuffleCore.uncovered_iff_cell_lost' does not depend on any axioms
+'ShuffleCore.no_predecessor_iff_uncovered_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShuffleCore.omitted_row_obstruction' depends on axioms: [propext, Quot.sound]
+'ShuffleCore.omitted_column_obstruction' depends on axioms: [propext, Quot.sound]
+'ShuffleCore.row_partner_is_target_only_if_fixed' does not depend on any axioms
+'ShuffleCore.column_partner_is_target_only_if_fixed' does not depend on any axioms
+'ShuffleCore.row_partner_used_at_most_once' does not depend on any axioms
+'ShuffleCore.column_partner_used_at_most_once' does not depend on any axioms
+'ShuffleCore.pure_row_step' does not depend on any axioms
+'ShuffleCore.pure_column_step' does not depend on any axioms
+'ShuffleCore.y_acceptance_test' depends on axioms: [propext]
+'ShuffleCore.y_deletes_one' depends on axioms: [propext]
+'ShuffleCore.FourByFour.full_reached' depends on axioms: [propext]
+'ShuffleCore.FourByFour.four_by_four_certificate' depends on axioms: [propext]
+'ShuffleCore.FourByFour.four_by_four_targets_distinct' depends on axioms: [propext]
+'ShuffleCore.FourByFour.four_by_four_separated' depends on axioms: [propext]
